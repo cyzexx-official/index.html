@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyzexx | Trading Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+  --bg: #0b0f14;
+  --card: #11161d;
+  --gold: #d4af37;
+  --text: #e6e6e6;
+  --muted: #9aa4b2;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: #0e131a;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1f2630;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--gold);
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: var(--text);
+  margin-left: 15px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+nav button:hover {
+  color: var(--gold);
+}
+
+.section {
+  display: none;
+  padding: 20px;
+}
+
+.section.active {
+  display: block;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #1f2630;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h2 {
+  color: var(--gold);
+}
+
+.note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.tv-container {
+  height: 80vh;
+  border-radius: 10px;
+  overflow: hidden;
+}
+a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CYZEXX</div>
+  <nav>
+    <button onclick="showSection('about')">About</button>
+    <button onclick="showSection('analysis')">Analysis</button>
+    <button onclick="showSection('contact')">Contact</button>
+  </nav>
+</header>
+
+<!-- ABOUT -->
+<div id="about" class="section active">
+  <div class="card">
+    <h2>About Platform</h2>
+    <p>
+      Cyzexx is an independent trading analysis platform.
+      This website is created for <b>educational and analytical purposes only</b>.
+    </p>
+    <p>
+      We do not provide financial advice, do not manage funds,
+      and do not act as a broker.
+    </p>
+    <div class="note">
+      ⚠️ Not financial advice. All decisions are your own responsibility.
+    </div>
+  </div>
+</div>
+
+<!-- ANALYSIS -->
+<div id="analysis" class="section">
+  <div class="card">
+    <h2>Market Analysis</h2>
+    <div class="note">
+      EMA 50 / EMA 200 • Multi-asset • Real-time chart
+    </div>
+  </div>
+
+  <div class="tv-container">
+    <div id="tradingview_chart"></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+  <div class="card">
+    <h2>Personal Messages</h2>
+    <p>
+      For personal communication, SMS or Call services,
+      please contact us via Telegram bot:
+    </p>
+    <p>
+      👉 <a href="https://t.me/Cyzexx_official_bot" target="_blank">
+      @Cyzexx_official_bot
+      </a>
+    </p>
+
+    <div class="note">
+      📩 SMS: 1 USDT / 0.5 TON<br>
+      📞 Call: 1.2 USDT / 0.8 TON
+    </div>
+  </div>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(sec => {
+    sec.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+new TradingView.widget({
+  container_id: "tradingview_chart",
+  autosize: true,
+  symbol: "BINANCE:BTCUSDT",
+  interval: "15",
+  timezone: "Etc/UTC",
+  theme: "dark",
+  style: "1",
+  locale: "en",
+  toolbar_bg: "#0e131a",
+  enable_publishing: false,
+  allow_symbol_change: true,
+  studies: [
+    "EMA@tv-basicstudies",
+    "EMA@tv-basicstudies"
+  ],
+  studies_overrides: {
+    "EMA@tv-basicstudies.length": 50,
+    "EMA@tv-basicstudies.length.1": 200
+  }
+});
+</script>
+
+</body>
+  </html>
